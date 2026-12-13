@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: statuspulse
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: statuspulse-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: DEMO_KEY
+        generateValue: true
+      - key: BASE_URL
+        sync: false
